@@ -1,4 +1,5 @@
-﻿using Entities;
+﻿using CRUD_Mega_Project_dotNET.Filters.ActionFilters;
+using Entities;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using ServiceContracts;
@@ -22,6 +23,7 @@ namespace CRUD_Mega_Project_dotNET.Controllers
         
         [Route("/persons/index")]
         [Route("/")]
+        [TypeFilter(typeof(PersonsListActionFilter))]
         public async Task<IActionResult> Index(string searchBy, string? searchString, string sortBy=nameof(PersonResponse.PersonName), SortOrderOptions sortOrder=SortOrderOptions.ASC)
         {
             _logger.LogWarning("Deep Log: Running inside PersonsController->Index");
