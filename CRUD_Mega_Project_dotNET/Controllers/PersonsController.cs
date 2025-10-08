@@ -24,6 +24,7 @@ namespace CRUD_Mega_Project_dotNET.Controllers
         [Route("/persons/index")]
         [Route("/")]
         [TypeFilter(typeof(PersonsListActionFilter))]
+        [TypeFilter(typeof(ResponseHeaderActionFilter), Arguments = new object[]{"X-Custom-Key", "Custom-Value"})]
         public async Task<IActionResult> Index(string searchBy, string? searchString, string sortBy=nameof(PersonResponse.PersonName), SortOrderOptions sortOrder=SortOrderOptions.ASC)
         {
             _logger.LogWarning("Deep Log: Running inside PersonsController->Index");
